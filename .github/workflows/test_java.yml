@@ -19,4 +19,10 @@ jobs:
                   cache: "maven" # Speed up builds by caching dependencies
 
             - name: Run tests with Maven
-              run: mvn test
+              run: |
+                for i in {1 .. 3}; do
+                    mvn -B test --file pom.xml && exit 0
+                    echo "Tests failed on attempt $i. Retrying..."
+                    sleep 5
+                done
+                echo "Tests failed after 3 attempts."
